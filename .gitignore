@@ -1,0 +1,10 @@
+node_modules/
+perfil_chrome/
+estado/
+logs/
+respostas/
+pedidos/*.md
+!pedidos/.gitkeep
+.env
+*.key
+*.pem

@@ -1,0 +1,20 @@
+{
+  "gemini": {
+    "url": "https://gemini.google.com/app",
+    "entrada": "div.ql-editor[contenteditable=\"true\"], rich-textarea div[contenteditable=\"true\"]",
+    "resp": "model-response, .model-response-text, message-content",
+    "quieto": 25000, "max": 600000
+  },
+  "chatgpt": {
+    "url": "https://chatgpt.com/",
+    "entrada": "div.ProseMirror[contenteditable=\"true\"], #prompt-textarea, textarea[name=\"prompt-textarea\"]",
+    "resp": "[data-response-body], [data-message-author-role=\"assistant\"]",
+    "quieto": 25000, "max": 600000
+  },
+  "manus": {
+    "url": "https://manus.im/app",
+    "entrada": "textarea, [contenteditable=\"true\"]",
+    "resp": null,
+    "quieto": 90000, "max": 480000
+  }
+}

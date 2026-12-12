@@ -1,0 +1,6 @@
+06:47:08 pulando manus (limite ate 12/12/2026, 05:47:30)
+06:47:09 mandando 001_teste_real para gemini
+06:47:09 mandando 001_teste_real para chatgpt
+06:47:44 OK 001_teste_real.chatgpt (633 caracteres)
+06:47:50 OK 001_teste_real.gemini (805 caracteres)
+06:47:51 rodada terminada. Respostas em C:\migo_vigia\robo_ias\respostas

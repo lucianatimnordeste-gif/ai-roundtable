@@ -1,0 +1,8 @@
+{
+  "name": "ai-roundtable",
+  "version": "1.0.0",
+  "description": "Send the same request to several AI chat sites, in your own accounts, and compare the answers.",
+  "license": "MIT",
+  "scripts": { "test": "node tests/test_fiscal.js && node tests/e2e_sites_falsos.js" },
+  "dependencies": { "playwright-core": "^1.40.0" }
+}
