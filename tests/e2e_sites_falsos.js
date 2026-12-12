@@ -14,7 +14,8 @@ q.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDef
     ${modo === 'limite' ? "r.textContent='Limite diário atingido. Volte amanhã.';" : "r.textContent='Resposta de " + titulo + ": recebi ' + t.length + ' caracteres. Divergência: " + titulo + " prefere o plano B.';"}
     r.className='${modo === 'mudou' ? 'novo-nome-que-o-robo-nao-conhece' : 'resp'}'; chat.appendChild(r); },1200); } });
 </script>`;
-const srv = http.createServer((req, res) => { const n = req.url.slice(1); res.setHeader('content-type', 'text/html; charset=utf-8'); res.end(pagina(n, n === 'limite' ? 'limite' : n === 'mudou' ? 'mudou' : 'ok')); });
+const chegada = {};
+const srv = http.createServer((req, res) => { const n = req.url.slice(1); if (/^(alfa|beta|gama|limite|mudou)$/.test(n) && !chegada[n]) chegada[n] = Date.now(); res.setHeader('content-type', 'text/html; charset=utf-8'); res.end(pagina(n, n === 'limite' ? 'limite' : n === 'mudou' ? 'mudou' : 'ok')); });
 const raiz = fs.mkdtempSync(path.join(os.tmpdir(), 'rt_e2e_'));
 const cfg = (n, resp) => ({ url: `http://localhost:${PORTA}/${n}`, entrada: '#q', resp, quieto: 2500, max: 15000, passo: 500 });
 fs.writeFileSync(path.join(raiz, 'sites.json'), JSON.stringify({ alfa: cfg('alfa', '.resp'), beta: cfg('beta', '.resp'), gama: cfg('gama', null), limite: cfg('limite', '.resp'), mudou: cfg('mudou', '.resp') }));
@@ -34,7 +35,10 @@ srv.listen(PORTA, async () => {
   ok(/BLOQUEADO 002_vaza/.test(r1) && !tem('002_vaza.alfa.md'), 'pedido com e-mail e senha foi barrado pelo fiscal e nunca enviado');
   const aviso = tem('001_plano.mudou.erro.txt') ? fs.readFileSync(R('001_plano.mudou.erro.txt'), 'utf8') : '';
   ok(/elementos de resposta na tela: 0/.test(aviso) && /sites\.json/.test(aviso), 'site que mudou a tela falhou e o aviso diz onde corrigir (resp em sites.json)');
-  ok(seg < 25, 'os cinco sites foram atendidos ao mesmo tempo (rodada de ' + seg.toFixed(0) + ' s; um por vez levaria mais de 30 s)');
+  // Simultaneidade sem depender da velocidade da maquina: a partida do navegador nao conta, so a diferenca entre o primeiro e o ultimo site aberto.
+  // Um por vez, cada site leva ao menos 3,7 s (1,2 s de resposta + 2,5 s quieto): a diferenca seria de 15 s ou mais.
+  const ts = Object.values(chegada); const dif = (Math.max(...ts) - Math.min(...ts)) / 1000;
+  ok(ts.length === 5 && dif < 8, 'os cinco sites foram abertos ao mesmo tempo (diferenca de ' + dif.toFixed(1) + ' s entre o primeiro e o ultimo; um por vez daria 15 s ou mais; rodada de ' + seg.toFixed(0) + ' s)');
   const antes = fs.statSync(R('001_plano.alfa.md')).mtimeMs;
   const r2 = await rodada();
   ok(fs.statSync(R('001_plano.alfa.md')).mtimeMs === antes && !/mandando 001_plano para alfa/.test(r2), 'segunda rodada nao reenviou o que ja tinha resposta');
