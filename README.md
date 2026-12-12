@@ -4,6 +4,8 @@ Português: [README.pt-BR.md](README.pt-BR.md) | English
 
 A single AI tends to agree with you. ai-roundtable sends the same plan to several AIs at once (ChatGPT, Gemini and Manus), **in your own accounts**, and saves one answer per AI so you can see where they disagree.
 
+You take your project to a table where several AIs analyze it at the same time. They point out blind spots, flaws, good practices, an improvement plan and implementations, what is good and what needs work. In the end, Claude gathers everything the AIs said and hands back your refined project: one that went through a panel of reviewers and reaches the best final result.
+
 It came from a real failure: a plan looked perfect to the AI that helped write it, and only another AI found the error. In a test on 2026-12-06, three AIs answered in 4.5 minutes and one pointed out a detail the author had not yet seen in the plan.
 
 ## What is here
@@ -23,12 +25,14 @@ It came from a real failure: a plan looked perfect to the AI that helped write i
 
 ## Setup (once)
 
+This setup is a one-time step. After that, you just ask inside Claude.
+
 You need: a Windows, Mac or Linux computer, Google Chrome, and an account on each AI you want to use.
 
 1. **Install Node.js** (version 18 or newer) from nodejs.org, the "LTS" button.
-2. **Download this repository:** green "Code" button, then "Download ZIP". Extract it, for example to a folder `ai-roundtable` on your desktop.
-3. **Open a terminal inside the folder.** On Windows: open the folder, click the address bar, type `cmd` and press Enter.
-4. **Install the robot's parts** (first time only): type `npm install` and press Enter.
+2. **Download this repository:** green "Code" button, then "Download ZIP". It downloads as a ZIP file (a compressed folder).
+3. **Extract the ZIP:** right-click the file, choose **Extract All**, then click **Extract**. Open the folder that appears.
+4. **Open Command Prompt (the black window) in the right folder:** with the folder open, click the address bar, type `cmd` and press Enter. Then type each command and press Enter: first `npm install` (installs the robot's parts, first time only; wait for it to finish).
 5. **Connect your accounts** (first time only): type `node roundtable.js --login`. A Chrome window opens. Sign in to each site with **your** account, then **close the window**. The login stays on this computer only, in `perfil_chrome`, which is never uploaded to GitHub.
 6. **Install the skill in Claude:** download `ai-roundtable-skill.zip` from this repository (click the file, then Download). In Claude, open Customize > Skills, click + Add and upload the ZIP.
 

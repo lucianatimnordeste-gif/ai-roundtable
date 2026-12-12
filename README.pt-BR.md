@@ -6,6 +6,8 @@ Uma IA sozinha tende a concordar com você. A ai-roundtable leva o mesmo plano a
 
 Nasceu de uma falha real: o plano parecia perfeito para a IA que o ajudou a escrever, e só outra IA achou o erro. Em um teste de 06/12/2026, três IAs responderam em 4,5 minutos e uma delas apontou um detalhe que o autor ainda não tinha visto no plano.
 
+Você leva o seu projeto a uma mesa onde várias IAs analisam ao mesmo tempo. Elas apontam pontos cegos, falhas, boas práticas, plano de melhoria e implementações, o que está bom e o que precisa melhorar. No fim, o Claude junta tudo o que as IAs disseram e entrega o seu projeto lapidado: um projeto que passou por uma banca de avaliadores e chega ao melhor resultado final.
+
 ## O que tem aqui
 
 - `roundtable.js`: o robô. Roda **no seu computador**, abre o Chrome com as suas contas, manda o pedido, espera a resposta e grava um arquivo por IA.
@@ -23,12 +25,14 @@ Nasceu de uma falha real: o plano parecia perfeito para a IA que o ajudou a escr
 
 ## Passo a passo (uma vez só)
 
+Essa configuração é só uma vez. Depois, para usar, é só pedir dentro do Claude.
+
 Você precisa de: computador com Windows, Mac ou Linux, o Google Chrome e uma conta em cada IA que quiser usar.
 
 1. **Instale o Node.js** (versão 18 ou mais nova) em nodejs.org, botão "LTS", e aceite tudo.
-2. **Baixe este repositório:** nesta página, botão verde "Code", depois "Download ZIP". Extraia numa pasta, por exemplo `ai-roundtable` na Área de Trabalho.
-3. **Abra um terminal dentro da pasta.** No Windows: abra a pasta, clique na barra de endereço, escreva `cmd` e aperte Enter.
-4. **Instale as peças do robô** (só na primeira vez): digite `npm install` e aperte Enter. Espere terminar.
+2. **Baixe este repositório:** nesta página, botão verde "Code", depois "Download ZIP". Ele vem baixado como um arquivo ZIP (pasta compactada).
+3. **Extraia o ZIP:** clique com o botão direito no arquivo, escolha **Extrair tudo** e clique em **Extrair**. Abra a pasta que apareceu.
+4. **Abra o Prompt de Comando (a janela preta) na pasta certa:** com a pasta aberta, clique na barra de endereço, digite `cmd` e aperte Enter. Depois digite cada comando e aperte Enter: primeiro `npm install` (instala as peças do robô, só na primeira vez; espere terminar).
 5. **Conecte as suas contas** (só na primeira vez): digite `node roundtable.js --login`. Abre um Chrome. Entre em cada site com a **sua** conta e depois **feche a janela**. O login fica guardado só neste computador, na pasta `perfil_chrome`, que nunca vai para o GitHub.
 6. **Instale a skill no Claude:** baixe `ai-roundtable-skill.zip` neste repositório (clique no arquivo, depois no botão de baixar). No Claude, abra Customize > Skills, clique em + Add e envie o ZIP.
 
