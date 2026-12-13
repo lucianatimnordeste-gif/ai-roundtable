@@ -16,3 +16,9 @@ espera('cartao', 'cartao 4111 1111 1111 1111', true);
 espera('telefone', 'ligue (81) 98765-4321', true);
 espera('palavra senha sem valor', 'Como guardar uma senha com seguranca?', false);
 if (falhas) { console.log(falhas + ' teste(s) falharam'); process.exit(1); } console.log('TODOS OS TESTES DO FISCAL PASSARAM');
+
+// 13/12: endereco SSH do GitHub nao e e-mail pessoal; e-mail de verdade continua bloqueado
+{ const assert = require('assert'); const { confere } = require('../fiscal.js');
+  assert.strictEqual(confere('clone com git@github.com:org/repo.git').length, 0, 'git@ nao deve bloquear');
+  assert.ok(confere('fale com ana@exemplo.com').length > 0, 'e-mail real deve bloquear');
+  console.log('OK: git@ liberado, e-mail real bloqueado'); }

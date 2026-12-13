@@ -3,7 +3,7 @@
 // Tambem pode ser importado: const { confere } = require('./fiscal.js')
 const fs = require('fs');
 const REGRAS = [
-  ['e-mail', /[\w.+-]+@[\w-]+\.[\w.]+/i],
+  ['e-mail', /\b(?!git@)[\w.+-]+@[\w-]+\.[\w.]+/i],   // 13/12: git@github.com (endereco SSH) nao e e-mail pessoal
   ['CPF', /\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/],
   ['CNPJ', /\b\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}\b/],
   ['telefone', /(\+?55\s?)?\(?\b\d{2}\)?\s?9?\d{4}[-\s]?\d{4}\b/],

@@ -33,7 +33,7 @@ You need: a Windows, Mac or Linux computer, Google Chrome, and an account on eac
 2. **Download this repository:** green "Code" button, then "Download ZIP". It downloads as a ZIP file (a compressed folder).
 3. **Extract the ZIP:** right-click the file, choose **Extract All**, then click **Extract**. Open the folder that appears.
 4. **Open Command Prompt (the black window) in the right folder:** with the folder open, click the address bar, type `cmd` and press Enter. Then type each command and press Enter: first `npm install` (installs the robot's parts, first time only; wait for it to finish).
-5. **Connect your accounts** (first time only): type `node roundtable.js --login`. A Chrome window opens. Sign in to each site with **your** account, then **close the window**. The login stays on this computer only, in `perfil_chrome`, which is never uploaded to GitHub.
+5. **Connect your accounts** (first time only): type `node roundtable.js --login`. A Chrome window opens. Sign in to each site with **your** account, then **close the window**. The login stays on this computer only, in `perfil_chrome`, which is never uploaded to GitHub. If a site shows "Just a moment..." or "Verify you are human", that is a human check, not a login problem. The robot never tries to get past it: tick the box yourself once in that window, then close it. Until then, that one site is paused for 6 hours (a note is saved in `estado/`) and the other sites keep working.
 6. **Install the skill in Claude:** download `ai-roundtable-skill.zip` from this repository (click the file, then Download). In Claude, open Customize > Skills, click + Add and upload the ZIP.
 
 ## Everyday use

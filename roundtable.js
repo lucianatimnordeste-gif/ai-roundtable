@@ -35,7 +35,7 @@ function achaChrome() {
 const LIMITE_RX = '(limite atingido|atingiu o limite|limite (di[aá]rio|de uso)|limit reached|reached (your|the) (daily |usage |free )?limit|usage limit|hit (your|the) (daily |usage )?limit|come back (later|tomorrow)|volte (mais tarde|amanh[aã])|sem cr[eé]ditos|insufficient credits|out of credits)';
 const arqPausa = s => path.join(ESTADO, 'pausa_' + s + '.txt');
 function pausado(s) { try { const ate = new Date(fs.readFileSync(arqPausa(s), 'utf8').trim()); if (ate > new Date()) return ate; fs.unlinkSync(arqPausa(s)); } catch (e) {} return null; }
-function pausar(s, trecho) { const ate = new Date(Date.now() + 3 * 3600 * 1000); fs.writeFileSync(arqPausa(s), ate.toISOString()); log('LIMITE em ' + s + ': pausado ate ' + ate.toLocaleString() + ' (' + (trecho || '').replace(/\s+/g, ' ').slice(0, 90) + ')'); }
+function pausar(s, trecho, horas) { const ate = new Date(Date.now() + (horas || 3) * 3600 * 1000); fs.writeFileSync(arqPausa(s), ate.toISOString()); log((horas ? 'VERIFICACAO_HUMANA ' + s : 'LIMITE em ' + s) + ': pausado ate ' + ate.toLocaleString() + ' (' + (trecho || '').replace(/\s+/g, ' ').slice(0, 90) + ')'); }
 async function limiteNaTela(page, pedido) {   // ignora as linhas do seu proprio pedido (elas ficam na tela)
   return await page.evaluate(({ rx, ped }) => {
     const meu = new Set((ped || '').split('\n').map(l => l.trim()).filter(l => l.length > 15));
@@ -45,6 +45,11 @@ async function limiteNaTela(page, pedido) {   // ignora as linhas do seu proprio
 }
 async function precisaDeVoce(page) {   // login, captcha, confirmacao: o site pede, o robo espera voce
   return await page.evaluate(() => { const t = document.body.innerText || ''; const m = /(verify you are human|confirme que voc[eê] [eé] humano|captcha|needs? your input)/i.exec(t); return m ? t.slice(Math.max(0, m.index - 40), m.index + 160).replace(/\s+/g, ' ') : ''; }).catch(() => '');
+}
+
+// Cloudflare "Just a moment / Um momento" ou "Verify you are human": NAO e login. Detecta, avisa e pausa so aquele site.
+async function verificacaoHumana(page) {
+  return await page.evaluate(() => /^(just a moment|um momento)/i.test(document.title || '') || /(verify you are human|confirme que voc[eê] [eé] humano)/i.test(document.body.innerText || '')).catch(() => false);
 }
 
 // ---- le a resposta da tela ----
@@ -64,7 +69,9 @@ async function logado(page, cfg) {
   return !/accounts\.google|\/login|\/auth|sign-?in/i.test(page.url());
 }
 async function pergunta(page, site, cfg, texto) {
-  if (!(await logado(page, cfg))) { const e = new Error('PRECISA_LOGIN'); e.login = true; throw e; }
+  const okLogin = await logado(page, cfg);
+  if (await verificacaoHumana(page)) { const e = new Error('VERIFICACAO_HUMANA'); e.humano = true; throw e; }
+  if (!okLogin) { const e = new Error('PRECISA_LOGIN'); e.login = true; throw e; }
   const lim0 = await limiteNaTela(page, texto); if (lim0) { const e = new Error('LIMITE_DO_SITE'); e.limite = true; e.trecho = lim0; throw e; }
   const antes = (await pegaResp(page, cfg, texto).catch(() => '')).trim();
   await comTeclado(async () => {
@@ -135,7 +142,13 @@ async function abre() {
       } catch (e) {
         log('FALHOU ' + p.base + '.' + p.site + ': ' + e.message);
         if (e.limite) pausar(p.site, e.trecho);
-        else if (e.login) log('Rode: node roundtable.js --login   (entre na conta de ' + p.site + ')');
+        else if (e.humano) {   // nao contorna a verificacao: so avisa, pausa 6 h so este site e segue com os outros
+          pausar(p.site, 'verificacao humana', 6);
+          fs.writeFileSync(path.join(ESTADO, 'PRECISA_VERIFICACAO_' + p.site + '.txt'), 'PT: ' + p.site + ' pediu "Confirme que e humano" (nao e login). Rode node roundtable.js --login, marque a caixinha uma vez na janela e feche. Pausado por 6 h; os outros sites seguem.' + String.fromCharCode(10) + 'EN: ' + p.site + ' asked "Verify you are human" (this is not a login problem). Run node roundtable.js --login, tick the box once in that window and close it. Paused for 6 h; the other sites keep going.' + String.fromCharCode(10));
+          log('PT: ' + p.site + ' pediu verificacao humana (nao e login). Rode node roundtable.js --login, marque a caixinha e feche. EN: ' + p.site + ' asked you to verify you are human (not a login issue). Run node roundtable.js --login, tick the box once and close the window.');
+          break;
+        }
+        else if (e.login) { log('Rode: node roundtable.js --login   (entre na conta de ' + p.site + '; se aparecer "Um momento" ou uma verificacao, passe por ela nessa janela)'); break; }   // 13/12: site sem login nao e repetido nos outros pedidos da rodada
         else fs.writeFileSync(p.er, (p.n + 1) + '\n' + e.message + '\n');
       }
     }

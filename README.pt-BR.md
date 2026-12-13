@@ -33,7 +33,7 @@ Você precisa de: computador com Windows, Mac ou Linux, o Google Chrome e uma co
 2. **Baixe este repositório:** nesta página, botão verde "Code", depois "Download ZIP". Ele vem baixado como um arquivo ZIP (pasta compactada).
 3. **Extraia o ZIP:** clique com o botão direito no arquivo, escolha **Extrair tudo** e clique em **Extrair**. Abra a pasta que apareceu.
 4. **Abra o Prompt de Comando (a janela preta) na pasta certa:** com a pasta aberta, clique na barra de endereço, digite `cmd` e aperte Enter. Depois digite cada comando e aperte Enter: primeiro `npm install` (instala as peças do robô, só na primeira vez; espere terminar).
-5. **Conecte as suas contas** (só na primeira vez): digite `node roundtable.js --login`. Abre um Chrome. Entre em cada site com a **sua** conta e depois **feche a janela**. O login fica guardado só neste computador, na pasta `perfil_chrome`, que nunca vai para o GitHub.
+5. **Conecte as suas contas** (só na primeira vez): digite `node roundtable.js --login`. Abre um Chrome. Entre em cada site com a **sua** conta e depois **feche a janela**. O login fica guardado só neste computador, na pasta `perfil_chrome`, que nunca vai para o GitHub. Se um site mostrar "Um momento..." ou "Confirme que você é humano", isso é uma verificação humana, não um problema de login. O robô nunca tenta passar por ela: marque a caixinha você mesmo, uma vez, nessa janela e feche. Até lá, só aquele site fica pausado por 6 horas (um aviso fica salvo em `estado/`) e os outros seguem funcionando.
 6. **Instale a skill no Claude:** baixe `ai-roundtable-skill.zip` neste repositório (clique no arquivo, depois no botão de baixar). No Claude, abra Customize > Skills, clique em + Add e envie o ZIP.
 
 ## Uso no dia a dia
